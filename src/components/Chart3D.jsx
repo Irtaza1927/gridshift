@@ -43,12 +43,6 @@ export function Chart3D({ slots, cleanIndex, dirtyIndex, sampleMode }) {
 
   return (
     <div className="relative h-[460px] md:h-[560px] rounded-2xl glass overflow-hidden">
-      {sampleMode && (
-        <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-full bg-warn/15 border border-warn/40 text-warn text-xs pointer-events-none">
-          Sample day
-        </div>
-      )}
-
       <Canvas
         camera={{ position: [0, 10, 24], fov: 45 }}
         dpr={[1, 2]}
@@ -99,7 +93,7 @@ export function Chart3D({ slots, cleanIndex, dirtyIndex, sampleMode }) {
           autoRotateSpeed={0.35}
         />
       </Canvas>
-      <ChartOverlay slots={visible} />
+      <ChartOverlay slots={visible} sampleMode={sampleMode} />
     </div>
   )
 }
@@ -281,7 +275,8 @@ function NowMarker({ slots }) {
 }
 
 // legend and axis overlay rendered on top of the canvas in regular html
-function ChartOverlay({ slots }) {
+// the sample day badge sits alongside the drag hint so they never overlap
+function ChartOverlay({ slots, sampleMode }) {
   const first = slots[0]
   const last = slots[slots.length - 1]
   return (
@@ -292,7 +287,14 @@ function ChartOverlay({ slots }) {
           <Swatch color="#FFD166" label="Medium" />
           <Swatch color="#FF4444" label="Dirty" />
         </div>
-        <div className="hidden md:block">Drag to rotate, scroll to zoom</div>
+        <div className="flex items-center gap-3">
+          {sampleMode && (
+            <span className="px-2.5 py-1 rounded-full bg-warn/15 border border-warn/40 text-warn">
+              Sample day
+            </span>
+          )}
+          <span className="hidden md:block">Drag to rotate, scroll to zoom</span>
+        </div>
       </div>
       <div className="flex justify-between text-xs text-ink-muted font-mono">
         <span>{first ? formatClock(first.from) : ''}</span>
