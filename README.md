@@ -82,7 +82,7 @@ You need Node.js version 18 or newer installed.
 1. Clone this repository and open the folder.
 
    ```bash
-   git clone https://github.com/<your-username>/gridshift.git
+   git clone https://github.com/Irtaza1927/gridshift.git
    cd gridshift
    ```
 

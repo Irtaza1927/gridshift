@@ -19,7 +19,7 @@ export function Footer() {
       <div>Built for Green Shift Hacks 2026</div>
       <div>
         <a
-          href="https://github.com"
+          href="https://github.com/Irtaza1927/gridshift"
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-clean"
