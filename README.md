@@ -2,6 +2,8 @@
 
 **Run your appliances when the grid is green.**
 
+**Live demo:** [https://gridshift-beta.vercel.app/](https://gridshift-beta.vercel.app/)
+
 GridShift is a web app that shows you the cleanest half hour of the day to run high power appliances, how much CO2 you will save, and a 3D view of the full day ahead, all powered by live UK grid data.
 
 > This is our team submission for **[Green Shift Hacks 2026](https://green-shift-hacks.devpost.com/)**, an online student hackathon conducted by Devpost. The hackathon asks students to build practical technology that makes sustainable choices easier, clearer, and more scalable.
