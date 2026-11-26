@@ -1,0 +1,63 @@
+/* global stylesheet with tailwind base layers, body defaults and shared utility classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: #0A0F0D;
+  color: #E8F5EE;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-image:
+    radial-gradient(ellipse at top, rgba(0, 255, 136, 0.08), transparent 55%),
+    radial-gradient(ellipse at bottom, rgba(0, 120, 255, 0.05), transparent 55%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* frosted translucent card background shared by the header and content cards */
+.glass {
+  background: rgba(20, 26, 23, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* soft dotted grid pattern applied to the main page background */
+.grid-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 136, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* smooth number transitions on the hero countdown */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* post calculate reveal animation played on the hero headline block */
+@keyframes revealIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.reveal-in {
+  animation: revealIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
